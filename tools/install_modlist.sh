@@ -40,6 +40,7 @@ cp -r "$TMP/." "$DEST/"
 if [[ -f "$LIVE" ]]; then
     python3 "$HERE/tools/merge_mcm_settings.py" "$HERE/data/MCM/Settings/MAO.ini" "$LIVE"
 else
+    mkdir -p "$(dirname "$LIVE")"
     cp "$HERE/data/MCM/Settings/MAO.ini" "$LIVE"
     echo "seeded fresh MCM settings"
 fi

@@ -70,10 +70,13 @@ cp data/SKSE/Plugins/MAO/fonts/head.ttf data/SKSE/Plugins/MAO/fonts/body.ttf \
    data/SKSE/Plugins/MAO/fonts/sans.ttf "$STAGE/SKSE/Plugins/MAO/fonts/"
 mkdir -p "$STAGE/MCM/Config/MAO" "$STAGE/Scripts"
 cp data/MCM/Config/MAO/config.json "$STAGE/MCM/Config/MAO/"
+cp data/MCM/Settings/MAO.ini "$STAGE/MCM/Config/MAO/settings.ini"  # the DEFAULTS file MCM Helper registers from
 # MCM/Settings/MAO.ini is deliberately NOT shipped. It is the user's own MCM
 # Helper store: a zip that carries it overwrites every updating user's saved
-# settings. A fresh install needs none: MCM Helper creates the store, and the
-# plugin treats an absent store as normal. The assert after the zip keeps it out.
+# settings. The same values ship as the defaults file above instead (without it a
+# fresh install's menu shows every setting as 0); MCM Helper creates the store,
+# and the plugin treats an absent store as normal. The assert after the zip keeps
+# it out.
 cp data/Scripts/MAO_MCM.pex "$STAGE/Scripts/"
 
 cp assets/MAO-README.txt "$STAGE/MAO-README.txt"           # in-zip readme (Nexus users)
@@ -94,7 +97,7 @@ EOF
 for req in "SKSE/Plugins/MAO.dll" "SKSE/Plugins/MAO.ini" \
            "SKSE/Plugins/MAO/fonts/head.ttf" "SKSE/Plugins/MAO/fonts/body.ttf" \
            "SKSE/Plugins/MAO/fonts/sans.ttf" "MAO.esp" \
-           "MCM/Config/MAO/config.json" \
+           "MCM/Config/MAO/config.json" "MCM/Config/MAO/settings.ini" \
            "Scripts/MAO_MCM.pex" "fomod/info.xml" "MAO-README.txt" "MAO.synth"; do
     [[ -f "$STAGE/$req" ]] || { echo "ERROR: release incomplete — missing $req" >&2; exit 1; }
 done

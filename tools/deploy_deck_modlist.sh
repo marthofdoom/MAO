@@ -39,6 +39,7 @@ if scp -q "$HOST:$DEST/MCM/Settings/MAO.ini" "$LIVE" 2>/dev/null; then
     python3 "$HERE/tools/merge_mcm_settings.py" "$HERE/data/MCM/Settings/MAO.ini" "$LIVE"
     scp -q "$LIVE" "$HOST:$DEST/MCM/Settings/MAO.ini"
 else
+    ssh "$HOST" "mkdir -p \"\$HOME/$DEST/MCM/Settings\""
     scp -q "$HERE/data/MCM/Settings/MAO.ini" "$HOST:$DEST/MCM/Settings/MAO.ini"
     echo "seeded fresh MCM settings on deck"
 fi
