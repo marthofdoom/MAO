@@ -4695,7 +4695,8 @@ namespace menuhook {
                 spdlog::error("[menu] renderer singleton missing — viewer disabled");
                 return;
             }
-            auto* swapChain = renderer->data.renderWindows[0].swapChain;
+            // CommonLib types these as REX::W32; same COM objects, the SDK types are what ImGui needs.
+            auto* swapChain = reinterpret_cast<IDXGISwapChain*>(renderer->data.renderWindows[0].swapChain);
             if (!swapChain) {
                 spdlog::error("[menu] swapchain missing — viewer disabled");
                 return;
@@ -4705,8 +4706,8 @@ namespace menuhook {
                 spdlog::error("[menu] IDXGISwapChain::GetDesc failed — viewer disabled");
                 return;
             }
-            g_device  = renderer->data.forwarder;
-            g_context = renderer->data.context;
+            g_device  = reinterpret_cast<ID3D11Device*>(renderer->data.forwarder);
+            g_context = reinterpret_cast<ID3D11DeviceContext*>(renderer->data.context);
             ImGui::CreateContext();
             auto& io       = ImGui::GetIO();
             io.IniFilename = nullptr;  // never write imgui.ini into the game dir
