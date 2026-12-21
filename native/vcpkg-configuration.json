@@ -7,8 +7,8 @@
     "registries": [
         {
             "kind": "git",
-            "repository": "https://gitlab.com/colorglass/vcpkg-colorglass",
-            "baseline": "6309841a1ce770409708a67a9ba5c26c537d2937",
+            "repository": "https://github.com/marthofdoom/vcpkg-registry",
+            "baseline": "5ff6150c7e51c77183fbbae5c1c97f6f325576d0",
             "packages": [
                 "commonlibsse-ng"
             ]
