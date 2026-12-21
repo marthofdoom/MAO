@@ -7,6 +7,20 @@ Point fixes fold into their feature's entry unless load-bearing on their own.
 Version string lives in ONE place: `kPluginVersion` in `native/plugin.cpp`
 (build-stamped into the MCM Debug page by `MAO_GenerateESP.py`).
 
+## v1.0.14 — new CommonLib build, MCM settings survive updates (2026-12-21)
+
+- **Updating no longer overwrites your MCM settings.** The download used to
+  carry a settings file that replaced yours. It now ships only the defaults, in
+  the place MCM Helper reads them from. In a mod manager, choose Merge rather
+  than Replace when updating, since Replace deletes the old folder and any
+  settings saved in it.
+- **MAO is built against a maintained CommonLib fork**, the same one marth
+  Follower Overhaul uses. No gameplay change is intended.
+- **MAO.log has moved on Skyrim 1.6.1130 and later.** It is now in
+  `Documents/My Games/Skyrim Special Edition/SKSE/`, next to the SKSE log.
+  Earlier versions wrote it to `My Games/Skyrim.INI/SKSE/`; that old copy can be
+  deleted.
+
 ## v1.0.13 — controller navigation no longer gets stuck (2026-10-12)
 
 - **The D-pad now moves freely between the kit's lists.** The convert list,

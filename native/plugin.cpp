@@ -76,7 +76,7 @@
 
 namespace {
 
-constexpr auto kPluginVersion = "1.0.13";
+constexpr auto kPluginVersion = "1.0.14";
 
 constexpr std::uint32_t kSerID         = 'MAO1';
 constexpr std::uint32_t kRecPouch      = 'POCH';
@@ -4823,8 +4823,24 @@ namespace menuhook {
                 if (!cm) {
                     return false;
                 }
-                const auto mapped =
-                    cm->GetMappedKey("Shout", a_dev, RE::ControlMap::InputContextID::kGameplay);
+                std::uint32_t mapped = RE::ControlMap::kInvalid;
+                if (RE::ControlMap::IsRuntimeDataVerified()) {
+                    mapped =
+                        cm->GetMappedKey("Shout", a_dev, RE::ControlMap::InputContextID::kGameplay);
+                } else {
+                    // The fork refuses lookups on unverified runtimes, but controlMap[]
+                    // (+0x60) and context 0 sit at the same place on every build.
+                    const auto* ctx = cm->controlMap[RE::ControlMap::InputContextID::kGameplay];
+                    if (ctx && static_cast<std::uint32_t>(a_dev) <
+                                   static_cast<std::uint32_t>(RE::INPUT_DEVICES::kTotal)) {
+                        for (const auto& mapping : ctx->deviceMappings[a_dev]) {
+                            if (mapping.eventID == "Shout") {
+                                mapped = mapping.inputKey;
+                                break;
+                            }
+                        }
+                    }
+                }
                 return mapped != 0xFF && mapped != static_cast<std::uint32_t>(-1) &&
                        mapped == a_code;
             };

@@ -127,7 +127,8 @@ echo "== deployed =="
 ssh -o BatchMode=yes "$HOST" "ls -la '$PLUGINS/MAO.dll' '$PLUGINS/MAO.ini'"
 echo
 # The My Games subfolder is 'Skyrim.INI' (not 'Skyrim Special Edition') under
-# Proton on this Deck, and can differ per setup — locate MAO.log by find.
-LOGCMD="find /home/deck/.local/share/Steam/steamapps/compatdata -iname MAO.log 2>/dev/null | head -1"
+# Proton on this Deck (1.6.1130+ uses 'Skyrim Special Edition', leaving any old
+# log behind), and can differ per setup — find the newest MAO.log by mtime.
+LOGCMD="find /home/deck/.local/share/Steam/steamapps/compatdata -iname MAO.log -printf \"%T@ %p\\n\" 2>/dev/null | sort -rn | head -1 | cut -d\" \" -f2-"
 echo "Launch Skyrim (via skse64_loader / Steam). Find + tail the log with:"
 echo "  ssh $HOST 'tail -f \"\$($LOGCMD)\"'"
